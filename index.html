@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHBLITZ - Arcade Mental</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header glow-pink">
+      <h1>MATHBLITZ</h1>
+      <span>ARCADE MENTAL</span>
+    </header>
+
+    <section class="cards">
+      <div class="card violet">
+        <p>RONDA</p>
+        <h2 id="rondaCard">0/10</h2>
+      </div>
+      <div class="card cyan">
+        <p>RANGO</p>
+        <h2 id="rangoCard">NOVATO</h2>
+      </div>
+      <div class="card pink">
+        <p>TIEMPO</p>
+        <h2 id="tiempoCard">--</h2>
+      </div>
+      <div class="card green">
+        <p>JUGADOR</p>
+        <h2 id="jugadorCard">SIN NOMBRE</h2>
+      </div>
+    </section>
+
+    <section class="game-zone glow-violet">
+      <p id="mensaje">INSERTA TU NOMBRE Y PRESIONA INICIAR</p>
+
+      <div id="operacion" class="operation">? + ?</div>
+
+      <input id="respuestaInput" type="number" placeholder="ESCRIBE EL RESULTADO NUEVO" disabled />
+
+      <label>XP</label>
+      <div class="progress">
+        <div id="xpBar" class="progress-fill xp"></div>
+      </div>
+
+      <label>TIEMPO</label>
+      <div class="progress">
+        <div id="timeBar" class="progress-fill time"></div>
+      </div>
+    </section>
+
+    <section class="controls glow-cyan">
+      <input id="nombreInput" type="text" placeholder="Nombre del jugador" />
+
+      <select id="nivelSelect">
+        <option>🟢 Fácil</option>
+        <option>🟡 Medio</option>
+        <option>🔴 Difícil</option>
+        <option>💀 Extremo</option>
+      </select>
+
+      <button id="btnIniciar" class="btn violet">🚀 INICIAR</button>
+      <button id="btnVerificar" class="btn pink" disabled>⚡ VERIFICAR</button>
+      <button id="btnPausar" class="btn cyan">⏸ PAUSAR</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

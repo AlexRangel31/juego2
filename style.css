@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #020617;
+  --panel: #030712;
+  --card: #0f172a;
+  --input: #111827;
+  --violet: #8b5cf6;
+  --violet-dark: #7c3aed;
+  --pink: #ec4899;
+  --pink-dark: #db2777;
+  --cyan: #22d3ee;
+  --cyan-dark: #0891b2;
+  --green: #34d399;
+  --yellow: #facc15;
+  --text: #ffffff;
+  --soft-pink: #f0abfc;
+  --soft-yellow: #fde68a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(139, 92, 246, 0.28), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(34, 211, 238, 0.22), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  min-height: 110px;
+  padding: 15px 30px;
+  border: 3px solid var(--pink);
+  border-radius: 28px;
+  background: linear-gradient(90deg, #1e1b4b, #581c87, #083344);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--soft-pink);
+  font-size: clamp(34px, 7vw, 46px);
+  font-weight: 900;
+  letter-spacing: 6px;
+}
+
+.header span {
+  color: var(--cyan);
+  font-size: clamp(16px, 4vw, 22px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.card.violet { border: 2px solid var(--violet); box-shadow: 0 0 25px rgba(139, 92, 246, .45); }
+.card.violet p { color: var(--violet); }
+
+.card.cyan { border: 2px solid var(--cyan); box-shadow: 0 0 25px rgba(34, 211, 238, .45); }
+.card.cyan p { color: var(--cyan); }
+
+.card.pink { border: 2px solid var(--pink); box-shadow: 0 0 25px rgba(236, 72, 153, .45); }
+.card.pink p { color: var(--pink); }
+
+.card.green { border: 2px solid var(--green); box-shadow: 0 0 25px rgba(52, 211, 153, .45); }
+.card.green p { color: var(--green); }
+
+.game-zone {
+  background: var(--panel);
+  border: 3px solid var(--violet);
+  border-radius: 35px;
+  padding: 35px 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#mensaje {
+  margin: 0;
+  color: var(--cyan);
+  font-size: 19px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.operation {
+  min-height: 230px;
+  background: radial-gradient(circle, #312e81, #111827 45%, #020617);
+  border: 4px solid var(--cyan);
+  border-radius: 35px;
+  color: var(--soft-pink);
+  font-size: clamp(58px, 12vw, 76px);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  text-align: center;
+}
+
+input,
+select {
+  width: 100%;
+  background: var(--input);
+  border: 3px solid var(--pink);
+  border-radius: 22px;
+  color: var(--soft-yellow);
+  padding: 17px;
+  font-size: 18px;
+  font-weight: 900;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--cyan);
+  background: #1e1b4b;
+}
+
+#respuestaInput {
+  text-align: center;
+  font-size: 28px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.progress {
+  width: 100%;
+  height: 28px;
+  background: var(--input);
+  border: 2px solid var(--violet);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 12px;
+  transition: width .3s ease;
+  background: linear-gradient(90deg, var(--violet), var(--pink), var(--cyan));
+}
+
+.controls {
+  background: var(--card);
+  border: 2px solid var(--cyan);
+  border-radius: 28px;
+  padding: 20px 25px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 18px;
+}
+
+.controls input,
+.controls select {
+  border: 2px solid var(--violet);
+  color: white;
+  font-size: 15px;
+}
+
+.btn {
+  border: none;
+  border-radius: 20px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  color: white;
+}
+
+.btn.violet { background: var(--violet); }
+.btn.violet:hover { background: var(--violet-dark); }
+
+.btn.pink { background: var(--pink); }
+.btn.pink:hover { background: var(--pink-dark); }
+
+.btn.cyan { background: var(--cyan); color: #020617; }
+.btn.cyan:hover { background: var(--cyan-dark); color: white; }
+
+.btn:disabled {
+  background: #374151;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.glow-pink { box-shadow: 0 0 55px rgba(236, 72, 153, .55); }
+.glow-violet { box-shadow: 0 0 45px rgba(139, 92, 246, .5); }
+.glow-cyan { box-shadow: 0 0 35px rgba(34, 211, 238, .5); }
+
+@media (max-width: 850px) {
+  .app {
+    padding: 14px;
+  }
+
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .game-zone {
+    padding: 22px;
+  }
+
+  .operation {
+    min-height: 190px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
